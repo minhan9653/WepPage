@@ -1,16 +1,38 @@
 {% extends "base.html" %}
 
-{% block title %}서비스 | 웹메이커{% endblock %}
+{% block title %}서비스 | WEAVE{% endblock %}
 
 {% block content %}
-<div class="container page-content">
-  <h1>서비스</h1>
-  <p class="text-secondary">목적과 콘텐츠에 맞는 홈페이지를 기획하고 제작합니다.</p>
-  <div class="row g-3 mt-3">
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">기획</h2><p>필요한 페이지와 콘텐츠 구조를 정리합니다.</p></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">제작</h2><p>HTML, CSS와 Django로 반응형 홈페이지를 제작합니다.</p></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">배포</h2><p>실제 접속 가능한 서버에 홈페이지를 배포합니다.</p></div></div></div>
+<section class="sub-hero">
+  <div class="container">
+    <span class="eyebrow">Services</span>
+    <h1>보기 좋은 디자인을 넘어,<br>비즈니스에 필요한 웹을 만듭니다.</h1>
+    <p>브랜드의 첫인상과 고객의 행동을 함께 고려해<br class="d-none d-md-block"> 기획, 디자인, 개발을 하나의 흐름으로 제공합니다.</p>
   </div>
-</div>
+</section>
+
+<section class="section-pad section-soft">
+  <div class="container">
+    <div class="service-detail-list">
+      <article><span class="detail-number">01</span><div><span class="eyebrow">Brand Website</span><h2>브랜드·기업 홈페이지</h2></div><div><p>브랜드의 가치와 서비스 강점을 논리적인 구조와 일관된 디자인으로 전달합니다.</p><ul><li>콘텐츠 구조 기획</li><li>맞춤형 UI 디자인</li><li>모바일 반응형 제작</li></ul></div></article>
+      <article><span class="detail-number">02</span><div><span class="eyebrow">Landing Page</span><h2>전환형 랜딩페이지</h2></div><div><p>광고와 캠페인의 목적에 맞춰 고객이 망설이지 않고 행동하도록 흐름을 설계합니다.</p><ul><li>핵심 메시지 정리</li><li>전환 중심 섹션 구성</li><li>문의 CTA 설계</li></ul></div></article>
+      <article><span class="detail-number">03</span><div><span class="eyebrow">Service Website</span><h2>서비스 웹사이트</h2></div><div><p>복잡한 서비스도 처음 방문한 고객이 쉽게 이해하고 탐색할 수 있도록 정돈합니다.</p><ul><li>정보 구조 설계</li><li>사용 흐름 디자인</li><li>Django 기반 제작</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="section-heading heading-split"><div><span class="eyebrow">Included</span><h2>모든 프로젝트에<br>기본으로 포함됩니다.</h2></div><p>별도의 옵션처럼 보이지만 꼭 필요한 항목은 처음부터 기본 범위에 포함합니다.</p></div>
+    <div class="included-grid">
+      <div><span>01</span><h3>반응형 디자인</h3><p>모바일·태블릿·PC 최적화</p></div>
+      <div><span>02</span><h3>문의 폼</h3><p>고객 상담 접수 기능</p></div>
+      <div><span>03</span><h3>기본 SEO</h3><p>검색 노출을 위한 기본 설정</p></div>
+      <div><span>04</span><h3>배포 지원</h3><p>실제 사이트 공개까지 진행</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="mini-cta"><div class="container"><div><span class="eyebrow eyebrow-light">Have a project?</span><h2>우리 비즈니스에는 어떤 구성이<br>필요한지 먼저 이야기해보세요.</h2></div><a class="btn btn-light btn-lg" href="{% url 'website:contact' %}">무료 상담 신청 <span>↗</span></a></div></section>
 {% endblock %}
 

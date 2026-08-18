@@ -1,22 +1,195 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}웹메이커 | 홈페이지 제작{% endblock %}
+{% block title %}WEAVE | 비즈니스를 성장시키는 홈페이지 제작{% endblock %}
 
 {% block content %}
-<section class="py-5 bg-light">
-  <div class="container py-4">
-    <h1 class="display-5 fw-bold">비즈니스에 필요한 홈페이지를 제작합니다</h1>
-    <p class="lead text-secondary mt-3">소개 페이지부터 기업 홈페이지까지 목적에 맞게 만듭니다.</p>
-    <a class="btn btn-primary mt-2" href="{% url 'website:contact' %}">제작 문의하기</a>
+<!-- 1. Header는 base.html에서 공통 제공 -->
+
+<!-- 2. Hero -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-copy text-center">
+      <span class="eyebrow">Premium Web Agency</span>
+      <h1>브랜드의 가치를<br><span>고객의 선택</span>으로 연결합니다.</h1>
+      <p>보기에만 좋은 웹사이트가 아닌, 신뢰를 만들고 문의를 이끄는<br class="d-none d-md-block"> 비즈니스 홈페이지를 기획부터 배포까지 완성합니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent btn-lg" href="{% url 'website:contact' %}">무료 제작 상담</a>
+        <a class="btn btn-outline-dark btn-lg" href="#portfolio">포트폴리오 보기</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-address">weave.studio / selected-work</div>
+        <div class="browser-menu">•••</div>
+      </div>
+      <img src="{% static 'images/portfolio/studio-arc.png' %}" alt="건축 스튜디오 홈페이지 제작 화면" width="1586" height="1000">
+      <div class="floating-note">
+        <span class="status-dot"></span>
+        <div><strong>All-in-one production</strong><small>기획 · 디자인 · 개발 · 배포</small></div>
+      </div>
+    </div>
+    <div class="hero-proof">
+      <span>전략부터 배포까지 한 팀에서</span>
+      <span>모바일 반응형 기본 제공</span>
+      <span>명확한 일정과 제작 범위</span>
+    </div>
   </div>
 </section>
-<section class="container py-5">
-  <h2 class="h3 mb-4">제작 서비스</h2>
-  <div class="row g-3">
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="h5">기업 홈페이지</h3><p class="mb-0 text-secondary">회사와 서비스를 명확하게 소개합니다.</p></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="h5">랜딩 페이지</h3><p class="mb-0 text-secondary">광고와 문의 전환에 집중해 구성합니다.</p></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="h5">반응형 웹</h3><p class="mb-0 text-secondary">모바일과 PC에서 편하게 볼 수 있습니다.</p></div></div></div>
+
+<!-- 3. Service -->
+<section class="section-pad" id="service">
+  <div class="container">
+    <div class="section-heading heading-split">
+      <div><span class="eyebrow">What we do</span><h2>비즈니스 목표에서<br>출발하는 웹사이트</h2></div>
+      <p>예쁜 화면에 그치지 않습니다. 고객이 무엇을 보고, 믿고, 행동해야 하는지부터 설계합니다.</p>
+    </div>
+    <div class="service-grid">
+      <article class="service-card">
+        <span class="service-number">01</span>
+        <div class="service-icon">↗</div>
+        <h3>브랜드 홈페이지</h3>
+        <p>브랜드의 강점과 차별점을 선명하게 전달해 첫인상부터 신뢰를 만듭니다.</p>
+        <span class="service-tag">Brand · Corporate</span>
+      </article>
+      <article class="service-card service-card-dark">
+        <span class="service-number">02</span>
+        <div class="service-icon">＋</div>
+        <h3>전환형 랜딩페이지</h3>
+        <p>광고 유입부터 상담 신청까지, 고객의 흐름에 맞춘 구조로 전환을 높입니다.</p>
+        <span class="service-tag">Campaign · Launch</span>
+      </article>
+      <article class="service-card">
+        <span class="service-number">03</span>
+        <div class="service-icon">◇</div>
+        <h3>서비스 웹사이트</h3>
+        <p>복잡한 서비스를 쉽게 이해하도록 정보 구조와 사용 경험을 정돈합니다.</p>
+        <span class="service-tag">Service · Platform</span>
+      </article>
+    </div>
   </div>
 </section>
+
+<!-- 4. Portfolio -->
+<section class="section-pad section-soft" id="portfolio">
+  <div class="container">
+    <div class="section-heading heading-action">
+      <div><span class="eyebrow">Selected work</span><h2>결과물로 확인하세요.</h2></div>
+      <a class="text-link" href="{% url 'website:portfolio' %}">전체 프로젝트 <span>↗</span></a>
+    </div>
+    <div class="portfolio-featured">
+      <a class="portfolio-main" href="{% url 'website:portfolio' %}">
+        <div class="project-image"><img src="{% static 'images/portfolio/studio-arc.png' %}" alt="East Hill 건축 스튜디오 웹사이트" loading="lazy" width="1586" height="1000"></div>
+        <div class="project-meta"><div><span>Concept Project · Architecture</span><h3>East Hill Residence</h3></div><p>공간의 여백과 재료감을 디지털 경험으로 옮긴 건축 스튜디오 웹사이트</p></div>
+      </a>
+      <div class="portfolio-side">
+        <a class="portfolio-item" href="{% url 'website:portfolio' %}">
+          <div class="project-image"><img src="{% static 'images/portfolio/morrow-skin.png' %}" alt="Morrow 스킨케어 브랜드 웹사이트" loading="lazy" width="1568" height="1003"></div>
+          <div class="project-meta"><div><span>Concept Project · Commerce</span><h3>Morrow Skin</h3></div></div>
+        </a>
+        <a class="portfolio-item" href="{% url 'website:portfolio' %}">
+          <div class="project-image"><img src="{% static 'images/portfolio/still-stay.png' %}" alt="Still Stay 여행 서비스 웹사이트" loading="lazy" width="1568" height="1003"></div>
+          <div class="project-meta"><div><span>Concept Project · Hospitality</span><h3>Still Stay</h3></div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Why Us -->
+<section class="section-pad why-section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <span class="eyebrow">Why WEAVE</span>
+        <h2>복잡한 제작 과정은 줄이고,<br>결과의 밀도는 높입니다.</h2>
+        <p class="why-lead">한 번 만들고 끝나는 홈페이지가 아니라, 고객에게 꾸준히 신뢰를 주는 영업 자산을 만듭니다.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="why-list">
+          <article><span>01</span><div><h3>목표 중심의 기획</h3><p>디자인 전에 비즈니스와 고객을 이해하고, 필요한 메시지부터 정리합니다.</p></div></article>
+          <article><span>02</span><div><h3>전담 커뮤니케이션</h3><p>기획부터 배포까지 한 흐름으로 진행해 누락과 불필요한 소통을 줄입니다.</p></div></article>
+          <article><span>03</span><div><h3>모든 화면에 맞춘 완성도</h3><p>PC뿐 아니라 모바일에서도 같은 브랜드 경험과 가독성을 유지합니다.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Pricing -->
+<section class="section-pad section-soft" id="pricing">
+  <div class="container">
+    <div class="section-heading text-center heading-center">
+      <span class="eyebrow">Pricing</span>
+      <h2>필요한 규모에 맞춰 시작하세요.</h2>
+      <p>아래 금액은 기본 구성 기준이며, 상담 후 정확한 범위와 견적을 안내합니다.</p>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card">
+        <div><span class="price-kicker">Starter</span><h3>랜딩페이지</h3><p>한 가지 서비스나 캠페인을 빠르게 알리고 싶을 때</p></div>
+        <div class="price"><strong>150</strong><span>만원부터</span></div>
+        <ul><li>원페이지 구성</li><li>반응형 디자인</li><li>문의 폼 연결</li><li>기본 검색 최적화</li></ul>
+        <a class="btn btn-outline-dark w-100" href="{% url 'website:contact' %}">Starter 상담</a>
+      </article>
+      <article class="price-card price-card-featured">
+        <span class="popular-badge">Most Popular</span>
+        <div><span class="price-kicker">Business</span><h3>기업 홈페이지</h3><p>브랜드와 서비스를 신뢰감 있게 소개하고 싶을 때</p></div>
+        <div class="price"><strong>350</strong><span>만원부터</span></div>
+        <ul><li>5–7개 핵심 페이지</li><li>맞춤형 UI 디자인</li><li>반응형 퍼블리싱</li><li>문의 폼 및 기본 SEO</li></ul>
+        <a class="btn btn-accent w-100" href="{% url 'website:contact' %}">Business 상담</a>
+      </article>
+      <article class="price-card">
+        <div><span class="price-kicker">Custom</span><h3>맞춤형 프로젝트</h3><p>고유한 기능과 규모가 필요한 비즈니스를 위해</p></div>
+        <div class="price price-custom"><strong>맞춤 견적</strong></div>
+        <ul><li>맞춤 페이지 구성</li><li>고유 기능 설계</li><li>확장형 디자인 시스템</li><li>범위별 일정 제안</li></ul>
+        <a class="btn btn-outline-dark w-100" href="{% url 'website:contact' %}">Custom 상담</a>
+      </article>
+    </div>
+    <p class="pricing-note">* VAT 별도 · 콘텐츠 분량과 기능 범위에 따라 견적이 달라질 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- 7. Process -->
+<section class="section-pad process-section">
+  <div class="container">
+    <div class="section-heading heading-split">
+      <div><span class="eyebrow">Process</span><h2>예측 가능한 과정으로<br>완성합니다.</h2></div>
+      <p>단계마다 결과물을 함께 확인하고 다음 단계로 넘어갑니다. 처음이라도 어렵지 않게 안내합니다.</p>
+    </div>
+    <div class="process-track">
+      <article><span>01</span><div class="process-dot"></div><h3>상담</h3><p>목표와 범위를 확인합니다.</p></article>
+      <article><span>02</span><div class="process-dot"></div><h3>기획</h3><p>구조와 메시지를 정리합니다.</p></article>
+      <article><span>03</span><div class="process-dot"></div><h3>제작</h3><p>디자인과 개발을 진행합니다.</p></article>
+      <article><span>04</span><div class="process-dot"></div><h3>검수</h3><p>화면과 콘텐츠를 확인합니다.</p></article>
+      <article><span>05</span><div class="process-dot"></div><h3>배포</h3><p>최종 사이트를 공개합니다.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="section-pad section-soft">
+  <div class="container faq-layout">
+    <div class="faq-intro"><span class="eyebrow">FAQ</span><h2>자주 묻는 질문</h2><p>더 궁금한 점은 상담 신청 시 편하게 남겨주세요.</p><a class="text-link" href="{% url 'website:faq' %}">전체 FAQ 보기 <span>↗</span></a></div>
+    <div class="accordion premium-accordion" id="homeFaq">
+      <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaqOne">제작 기간은 얼마나 걸리나요?</button></h3><div id="homeFaqOne" class="accordion-collapse collapse show" data-bs-parent="#homeFaq"><div class="accordion-body">일반적인 기업 홈페이지는 자료가 준비된 시점부터 약 4–6주가 소요됩니다. 범위에 따라 상담 후 일정을 확정합니다.</div></div></div>
+      <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaqTwo">홈페이지 내용이 준비되지 않아도 괜찮나요?</button></h3><div id="homeFaqTwo" class="accordion-collapse collapse" data-bs-parent="#homeFaq"><div class="accordion-body">네. 상담 내용을 바탕으로 페이지 구조와 필요한 콘텐츠 항목을 먼저 정리해드립니다.</div></div></div>
+      <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaqThree">모바일 화면도 함께 제작되나요?</button></h3><div id="homeFaqThree" class="accordion-collapse collapse" data-bs-parent="#homeFaq"><div class="accordion-body">모든 프로젝트는 모바일, 태블릿, PC에 대응하는 반응형으로 제작합니다.</div></div></div>
+      <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#homeFaqFour">비용은 언제 확정되나요?</button></h3><div id="homeFaqFour" class="accordion-collapse collapse" data-bs-parent="#homeFaq"><div class="accordion-body">초기 상담에서 페이지 수, 콘텐츠, 기능 범위를 확인한 뒤 정확한 견적과 일정을 안내합니다.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Final CTA -->
+<section class="final-cta">
+  <div class="container text-center">
+    <span class="eyebrow eyebrow-light">Start a project</span>
+    <h2>좋은 홈페이지가 필요한 순간,<br>WEAVE와 시작하세요.</h2>
+    <p>아직 구체적이지 않아도 괜찮습니다.<br class="d-md-none"> 현재 고민부터 들려주세요.</p>
+    <a class="btn btn-light btn-lg" href="{% url 'website:contact' %}">프로젝트 상담 시작하기 <span>↗</span></a>
+  </div>
+</section>
+<!-- 10. Footer는 base.html에서 공통 제공 -->
 {% endblock %}
 

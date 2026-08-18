@@ -1,12 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}문의 완료 | 웹메이커{% endblock %}
+{% block title %}문의 접수 완료 | WEAVE{% endblock %}
 
 {% block content %}
-<div class="container page-content text-center">
-  <h1>문의가 접수되었습니다</h1>
-  <p class="text-secondary mt-3">내용을 확인한 후 연락드리겠습니다.</p>
-  <a class="btn btn-outline-primary" href="{% url 'website:home' %}">홈으로 돌아가기</a>
-</div>
+<section class="success-section">
+  <div class="container text-center">
+    <div class="success-icon">✓</div>
+    <span class="eyebrow">Inquiry received</span>
+    <h1>문의가 정상적으로<br>접수되었습니다.</h1>
+    <p>남겨주신 내용을 확인한 후 48시간 안에 연락드리겠습니다.</p>
+    <a class="btn btn-dark btn-lg" href="{% url 'website:home' %}">홈으로 돌아가기</a>
+  </div>
+</section>
 {% endblock %}
-
