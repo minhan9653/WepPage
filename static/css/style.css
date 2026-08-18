@@ -1,0 +1,20 @@
+body {
+  color: #212529;
+}
+
+.page-content {
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.form-wrap {
+  max-width: 640px;
+}
+
+.placeholder-image {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  background: #e9ecef;
+  color: #6c757d;
+}

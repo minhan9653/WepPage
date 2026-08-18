@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}웹메이커 | 홈페이지 제작{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container py-4">
+    <h1 class="display-5 fw-bold">비즈니스에 필요한 홈페이지를 제작합니다</h1>
+    <p class="lead text-secondary mt-3">소개 페이지부터 기업 홈페이지까지 목적에 맞게 만듭니다.</p>
+    <a class="btn btn-primary mt-2" href="{% url 'website:contact' %}">제작 문의하기</a>
+  </div>
+</section>
+<section class="container py-5">
+  <h2 class="h3 mb-4">제작 서비스</h2>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="h5">기업 홈페이지</h3><p class="mb-0 text-secondary">회사와 서비스를 명확하게 소개합니다.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="h5">랜딩 페이지</h3><p class="mb-0 text-secondary">광고와 문의 전환에 집중해 구성합니다.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h3 class="h5">반응형 웹</h3><p class="mb-0 text-secondary">모바일과 PC에서 편하게 볼 수 있습니다.</p></div></div></div>
+  </div>
+</section>
+{% endblock %}
+

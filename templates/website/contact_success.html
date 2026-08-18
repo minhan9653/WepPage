@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}문의 완료 | 웹메이커{% endblock %}
+
+{% block content %}
+<div class="container page-content text-center">
+  <h1>문의가 접수되었습니다</h1>
+  <p class="text-secondary mt-3">내용을 확인한 후 연락드리겠습니다.</p>
+  <a class="btn btn-outline-primary" href="{% url 'website:home' %}">홈으로 돌아가기</a>
+</div>
+{% endblock %}
+
