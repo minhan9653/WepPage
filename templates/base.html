@@ -4,38 +4,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}웹메이커{% endblock %}</title>
+  <meta name="description" content="소규모 비즈니스와 브랜드를 위한 1인 웹사이트 제작 스튜디오. 기획부터 디자인, 개발, 배포까지 직접 진행합니다.">
+  <title>{% block title %}WEAVE | 1인 웹사이트 제작 스튜디오{% endblock %}</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="{% url 'website:home' %}">웹메이커</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="{% url 'website:service' %}">서비스</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'website:portfolio' %}">포트폴리오</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'website:pricing' %}">가격</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'website:faq' %}">FAQ</a></li>
-          <li class="nav-item"><a class="nav-link" href="{% url 'website:contact' %}">문의</a></li>
-        </ul>
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'website:home' %}" aria-label="WEAVE 홈">
+          <span class="brand-mark">W</span>
+          <span>WEAVE</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="{% url 'website:service' %}">서비스</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'website:portfolio' %}">포트폴리오</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'website:pricing' %}">가격</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'website:faq' %}">FAQ</a></li>
+            <li class="nav-item ms-lg-3"><a class="btn btn-dark btn-nav" href="{% url 'website:contact' %}">제작 문의하기</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
 
   <main>
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="border-top py-4 mt-5">
-    <div class="container text-secondary small">© 웹메이커. 홈페이지 제작 서비스</div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-6">
+          <a class="footer-brand" href="{% url 'website:home' %}">WEAVE</a>
+          <p class="footer-statement">필요한 만큼 설계하고,<br>끝까지 직접 만듭니다.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-label">Menu</p>
+          <a href="{% url 'website:service' %}">서비스</a>
+          <a href="{% url 'website:portfolio' %}">포트폴리오</a>
+          <a href="{% url 'website:pricing' %}">가격 안내</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <p class="footer-label">Support</p>
+          <a href="{% url 'website:faq' %}">자주 묻는 질문</a>
+          <a href="{% url 'website:contact' %}">제작 문의하기</a>
+        </div>
+        <div class="col-lg-2">
+          <p class="footer-label">Contact</p>
+          <p class="footer-contact">소수 프로젝트를<br>순차적으로 진행합니다.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 WEAVE Studio.</span>
+        <span>Plan · Design · Development · Launch</span>
+      </div>
+    </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-

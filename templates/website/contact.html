@@ -1,24 +1,34 @@
 {% extends "base.html" %}
 
-{% block title %}문의 | 웹메이커{% endblock %}
+{% block title %}프로젝트 문의 | WEAVE{% endblock %}
 
 {% block content %}
-<div class="container page-content">
-  <div class="form-wrap">
-    <h1>제작 문의</h1>
-    <p class="text-secondary">필요한 홈페이지에 대해 남겨주시면 확인 후 연락드리겠습니다.</p>
-    <form method="post" class="mt-4">
-      {% csrf_token %}
-      {% for field in form %}
-        <div class="mb-3">
-          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
-          {{ field }}
-          {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
-        </div>
-      {% endfor %}
-      <button class="btn btn-primary" type="submit">문의 보내기</button>
-    </form>
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-intro">
+        <span class="eyebrow eyebrow-light">Start a project</span>
+        <h1>필요한 웹사이트를<br>함께 정리해보세요.</h1>
+        <p>아직 구체적인 기획이나 자료가 없어도 괜찮습니다. 남겨주신 내용을 확인하고 프로젝트 일정에 따라 순차적으로 답변드리겠습니다.</p>
+        <div class="contact-points"><div><span>01</span><p><strong>현재 상황</strong>새 홈페이지 또는 리뉴얼</p></div><div><span>02</span><p><strong>필요한 내용</strong>목표, 예상 일정, 예산</p></div><div><span>03</span><p><strong>다음 단계</strong>내용 확인 후 개별 상담</p></div></div>
+      </div>
+      <div class="contact-form-card">
+        <div class="form-heading"><span>Project Inquiry</span><h2>프로젝트 정보를 남겨주세요.</h2><p><em>*</em> 표시는 필수 입력 항목입니다.</p></div>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          {% for field in form %}
+            <div class="form-field">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <em>*</em>{% endif %}</label>
+              {{ field }}
+              {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+          <button class="btn btn-accent btn-lg w-100" type="submit">문의 보내기 <span>↗</span></button>
+          <p class="form-notice">문의 내용은 상담 목적으로만 확인합니다.</p>
+        </form>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 {% endblock %}
-

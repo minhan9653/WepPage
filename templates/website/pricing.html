@@ -1,15 +1,35 @@
 {% extends "base.html" %}
 
-{% block title %}가격 | 웹메이커{% endblock %}
+{% block title %}가격 안내 | WEAVE{% endblock %}
 
 {% block content %}
-<div class="container page-content">
-  <h1>가격 안내</h1>
-  <p class="text-secondary">프로젝트 범위에 따라 정확한 견적을 안내합니다.</p>
-  <div class="row g-3 mt-3">
-    <div class="col-md-6"><div class="card h-100"><div class="card-body"><h2 class="h4">랜딩 페이지</h2><p class="display-6">별도 문의</p><p class="text-secondary">단일 페이지 구성</p></div></div></div>
-    <div class="col-md-6"><div class="card h-100"><div class="card-body"><h2 class="h4">기업 홈페이지</h2><p class="display-6">별도 문의</p><p class="text-secondary">여러 페이지와 문의 기능 구성</p></div></div></div>
+<section class="sub-hero pricing-hero">
+  <div class="container text-center">
+    <span class="eyebrow">Open Promotion</span>
+    <h1>필요한 만큼,<br>합리적인 제작비로.</h1>
+    <p>웹사이트 제작 서비스를 시작하며 포트폴리오 구축 기간 동안<br class="d-none d-md-block"> 일부 프로젝트를 오픈 프로모션 가격으로 순차 진행합니다.</p>
   </div>
-</div>
-{% endblock %}
+</section>
 
+<section class="section-pad pt-0">
+  <div class="container">
+    <div class="promotion-panel">
+      <span>OPEN PROMOTION</span>
+      <p>초기 프로젝트를 위한 제작가입니다. 동시에 많은 작업을 받지 않고 일정이 맞는 프로젝트부터 차례로 진행합니다.</p>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card"><div><span class="price-kicker">Landing Page</span><h2>랜딩페이지</h2><p>하나의 상품이나 서비스를 긴 원페이지로 소개합니다.</p></div><div class="price"><strong>50</strong><span>만원부터</span></div><ul><li>1페이지 · 최대 6–8개 섹션</li><li>반응형 디자인</li><li>문의 폼 연결</li><li>기본 SEO</li><li>배포 및 도메인 연결</li><li>기본 수정 2회</li></ul><a class="btn btn-outline-dark w-100" href="{% url 'website:contact' %}">Landing 문의</a></article>
+      <article class="price-card price-card-featured"><span class="popular-badge">Most Popular</span><div><span class="price-kicker">Business</span><h2>비즈니스 홈페이지</h2><p>기업, 브랜드, 매장의 정보를 여러 페이지로 구성합니다.</p></div><div class="price"><span class="price-prefix">페이지당</span><strong>50</strong><span>만원부터</span></div><div class="price-examples"><span>3페이지 150만원부터</span><span>5페이지 250만원부터</span><span>7페이지 350만원부터</span></div><ul><li>맞춤형 UI 디자인</li><li>반응형 디자인</li><li>문의 폼 · 기본 SEO</li><li>배포 및 도메인 연결</li><li>기본 수정 3회</li></ul><a class="btn btn-accent w-100" href="{% url 'website:contact' %}">Business 문의</a></article>
+      <article class="price-card"><div><span class="price-kicker">Custom</span><h2>맞춤형 프로젝트</h2><p>일반 홈페이지 이상의 기능이 필요한 프로젝트입니다.</p></div><div class="price price-custom"><strong>맞춤 견적</strong></div><ul><li>관리자 · 회원 기능</li><li>예약 · 결제 기능</li><li>Database 연동</li><li>외부 API 연동</li><li>Backend 기능 개발</li></ul><a class="btn btn-outline-dark w-100" href="{% url 'website:contact' %}">Custom 문의</a></article>
+    </div>
+    <p class="pricing-note">* 50만원은 고정가가 아닌 시작가입니다. 페이지 분량, 콘텐츠 준비 상태, 기능 범위를 확인한 후 최종 견적을 안내합니다.</p>
+
+    <div class="pricing-guide">
+      <div><span class="eyebrow">Before we start</span><h2>범위와 운영 방법을<br>먼저 확인합니다.</h2></div>
+      <div class="guide-list"><article><span>01</span><div><h3>최종 견적</h3><p>페이지 수, 콘텐츠 분량, 필요한 기능을 기준으로 안내합니다.</p></div></article><article><span>02</span><div><h3>서버와 도메인</h3><p>고객 명의로 운영하는 방식을 기본 권장하며 연결 과정을 지원합니다.</p></div></article><article><span>03</span><div><h3>제작 완료 후</h3><p>기본 하자 수정은 지원하며 추가 수정, 기능 개발, 지속적인 유지보수는 별도 협의합니다.</p></div></article></div>
+    </div>
+  </div>
+</section>
+
+<section class="mini-cta"><div class="container"><div><span class="eyebrow eyebrow-light">Not sure?</span><h2>필요한 페이지와 기능부터<br>함께 정리해보세요.</h2></div><a class="btn btn-light btn-lg" href="{% url 'website:contact' %}">제작 문의하기 <span>↗</span></a></div></section>
+{% endblock %}

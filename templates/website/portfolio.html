@@ -1,16 +1,35 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}포트폴리오 | 웹메이커{% endblock %}
+{% block title %}포트폴리오 | WEAVE{% endblock %}
 
 {% block content %}
-<div class="container page-content">
-  <h1>포트폴리오</h1>
-  <p class="text-secondary">홈페이지 제작 사례가 표시될 공간입니다.</p>
-  <div class="row g-3 mt-3">
-    <div class="col-md-4"><div class="card h-100"><div class="placeholder-image">PROJECT 01</div><div class="card-body"><h2 class="h5">기업 소개 홈페이지</h2></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="placeholder-image">PROJECT 02</div><div class="card-body"><h2 class="h5">서비스 랜딩 페이지</h2></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="placeholder-image">PROJECT 03</div><div class="card-body"><h2 class="h5">브랜드 홈페이지</h2></div></div></div>
+<section class="sub-hero portfolio-hero">
+  <div class="container">
+    <span class="eyebrow">Selected work</span>
+    <h1>브랜드의 분위기와<br>비즈니스의 목적을 함께 담았습니다.</h1>
+    <p>서로 다른 업종과 고객을 고려해 설계한<br class="d-none d-md-block"> WEAVE의 웹 디자인 컨셉 프로젝트입니다.</p>
   </div>
-</div>
+</section>
+
+<section class="section-pad pt-0">
+  <div class="container portfolio-list">
+    <article class="portfolio-case">
+      <div class="case-image"><img src="{% static 'images/portfolio/studio-arc.png' %}" alt="East Hill 건축 스튜디오 웹사이트" width="1586" height="1000"></div>
+      <div class="case-info"><div><span class="eyebrow">01 · Architecture</span><h2>East Hill Residence</h2></div><div><p>여백과 재료의 질감이 돋보이도록 설계한 프리미엄 건축 스튜디오 웹사이트</p><span>Strategy · UI Design · Responsive Web</span></div></div>
+    </article>
+    <article class="portfolio-case">
+      <div class="case-image"><img src="{% static 'images/portfolio/morrow-skin.png' %}" alt="Morrow Skin 스킨케어 브랜드 웹사이트" loading="lazy" width="1568" height="1003"></div>
+      <div class="case-info"><div><span class="eyebrow">02 · Commerce</span><h2>Morrow Skin</h2></div><div><p>제품의 정직한 원료와 차분한 브랜드 경험을 강조한 스킨케어 커머스 웹사이트</p><span>Brand Direction · UI Design · Commerce</span></div></div>
+    </article>
+    <article class="portfolio-case">
+      <div class="case-image"><img src="{% static 'images/portfolio/still-stay.png' %}" alt="Still Stay 프리미엄 스테이 웹사이트" loading="lazy" width="1568" height="1003"></div>
+      <div class="case-info"><div><span class="eyebrow">03 · Hospitality</span><h2>Still Stay</h2></div><div><p>여행지의 감도와 예약 정보를 한 화면에 담은 프리미엄 스테이 서비스 웹사이트</p><span>UX Strategy · UI Design · Booking Flow</span></div></div>
+    </article>
+    <p class="concept-note">* 위 작업은 디자인 방향을 보여드리기 위한 컨셉 프로젝트입니다.</p>
+  </div>
+</section>
+
+<section class="mini-cta"><div class="container"><div><span class="eyebrow eyebrow-light">Your project</span><h2>다음 프로젝트는<br>당신의 브랜드가 될 수 있습니다.</h2></div><a class="btn btn-light btn-lg" href="{% url 'website:contact' %}">제작 문의하기 <span>↗</span></a></div></section>
 {% endblock %}
 
